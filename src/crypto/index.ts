@@ -1,0 +1,12 @@
+export { deriveKEK, generateDEK, generateSalt, encryptDEK, decryptDEK } from './envelope.js';
+export { encryptField, decryptField, isEncrypted } from './field-crypto.js';
+export { cacheDEK, getCachedDEK, evictDEK, hasCachedDEK, setCacheBackend } from './key-cache.js';
+export type { DEKCacheBackend } from './key-cache.js';
+export { provisionTenantKeys, unlockTenantKeys, setTenantKeysDB } from './tenant-keys.js';
+export type { TenantKeysDB } from './tenant-keys.js';
+export { encryptRecord, decryptRecord, decryptRecords, getEncryptedColumns, registerEncryptedFields } from './middleware.js';
+export { rotateKEK, setKeyRotationDB } from './key-rotation.js';
+export type { KeyRotationDB } from './key-rotation.js';
+export { createRecoveryBackup, recoverFromBackup, setBackupDB } from './backup.js';
+export type { BackupDB } from './backup.js';
+export type { TenantEncryptionKeys } from './types.js';
