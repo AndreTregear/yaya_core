@@ -159,7 +159,7 @@ export class WorkerBridge {
         this.events.emit('tenant-error', this.tenantId, err.message);
       });
 
-      this.worker.on('exit', (code) => {
+      this.worker.on('exit', (code: number) => {
         this.log.info({ tenantId: this.tenantId, code }, 'Worker exited');
         this.worker = null;
         this.startedAt = null;
