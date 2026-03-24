@@ -46,3 +46,44 @@ export type {
   TenantAuthConfig,
   AsyncRequestHandler,
 } from './web/index.js';
+
+// Shared utilities
+export { logger, appBus, createCache, splitMessage } from './shared/index.js';
+export { validateBody, getTenantId, getDeviceId, parsePagination, handleAction } from './shared/validate.js';
+export {
+  paginationSchema,
+  orderStatusEnum,
+  productTypeEnum,
+  billingCycleEnum,
+  contentTypeEnum,
+  createTenantSchema,
+  updateTenantSchema,
+  updateSettingSchema,
+} from './shared/validation.js';
+
+// Database
+export { initPool, getPool, closePool, query, queryOne, transaction } from './db/pool.js';
+export { runMigrations, runAutoMigrations } from './db/migrate.js';
+export * as tenantsRepo from './db/tenants-repo.js';
+export * as sessionsRepo from './db/sessions-repo.js';
+export * as messagesRepo from './db/messages-repo.js';
+export * as settingsRepo from './db/settings-repo.js';
+
+// Queue
+export { initRedis, getRedisConnection, parseRedisUrl, closeRedis } from './queue/redis.js';
+export { QueueFactory, registerQueue, getQueueFactory, closeAllQueues } from './queue/queue-factory.js';
+export { createAIQueue } from './queue/ai-queue.js';
+export { configureRateLimiter, checkAndIncrementRateLimit, getRateLimitStatus, acquireTenantSlot, releaseTenantSlot } from './queue/rate-limiter.js';
+export { SchedulerFactory } from './queue/scheduler-factory.js';
+export { startReminderScheduler, stopReminderScheduler } from './queue/reminder-scheduler.js';
+export { AI_QUEUE_NAME } from './queue/types.js';
+
+// Type re-exports from modules
+export type { PoolConfig } from './db/pool.js';
+export type { RedisConfig } from './queue/redis.js';
+export type { QueueFactoryOptions } from './queue/queue-factory.js';
+export type { AIQueueConfig } from './queue/ai-queue.js';
+export type { SchedulerOptions } from './queue/scheduler-factory.js';
+export type { ReminderSchedulerConfig } from './queue/reminder-scheduler.js';
+export type { AIJobData, AIJobResult } from './queue/types.js';
+export type * from './shared/types.js';

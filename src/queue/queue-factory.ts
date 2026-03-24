@@ -49,7 +49,7 @@ export class QueueFactory {
   getQueue(): Queue {
     if (!this.queue) {
       this.queue = new Queue(this.name, {
-        connection: this.getConnection(),
+        connection: this.getConnection() as any,
         defaultJobOptions: {
           attempts: DEFAULT_MAX_RETRIES,
           backoff: { type: 'exponential', delay: DEFAULT_RETRY_DELAY_MS },
@@ -74,7 +74,7 @@ export class QueueFactory {
           return this.processor!(job);
         },
         {
-          connection: this.getConnection(),
+          connection: this.getConnection() as any,
           concurrency: this.concurrency,
           ...this.workerOptions,
         },
