@@ -37,6 +37,10 @@ export interface ProcessedMessage {
   timestamp: number;
   imageMediaPath?: string;
   audioTranscription?: string;
+  /** Raw audio buffer for omni-mode processing (audio sent directly to model) */
+  audioBuffer?: Buffer;
+  /** Audio mimetype (e.g. 'audio/ogg') */
+  audioMimetype?: string;
   fromMe: boolean;
 }
 
@@ -209,6 +213,8 @@ export class TenantManager {
           timestamp: Date.now(),
           imageMediaPath,
           audioTranscription,
+          audioBuffer: msg.audio?.buffer,
+          audioMimetype: msg.audio?.mimetype,
           fromMe: msg.fromMe,
         });
       })().catch(err => this.log.error({ tenantId: tid, err: err as Record<string, unknown> }, 'Failed to process incoming message'));
@@ -258,6 +264,13 @@ export class TenantManager {
     const bridge = this.bridges.get(tenantId);
     if (!bridge?.isRunning()) throw new Error(`Tenant ${tenantId} is not running`);
     await bridge.sendImage(jid, imagePath, caption);
+  }
+
+  async sendVoiceNote(tenantId: string, jid: string, audioBuffer: Buffer, mimetype?: string): Promise<void> {
+    this.log.debug({ tenantId, jid, audioBytes: audioBuffer.length }, 'Sending voice note');
+    const bridge = this.bridges.get(tenantId);
+    if (!bridge?.isRunning()) throw new Error(`Tenant ${tenantId} is not running`);
+    await bridge.sendVoiceNote(jid, audioBuffer, mimetype);
   }
 
   sendPresenceUpdate(tenantId: string, jid: string, type: 'composing' | 'paused'): void {

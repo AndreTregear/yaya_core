@@ -162,6 +162,15 @@ export class BaileysProvider implements MessagingProvider {
     });
   }
 
+  async sendVoiceNote(contactId: string, audioBuffer: Buffer, mimetype?: string): Promise<void> {
+    if (!this.sock) throw new Error('Not connected');
+    await this.sock.sendMessage(contactId, {
+      audio: audioBuffer,
+      mimetype: mimetype || 'audio/ogg; codecs=opus',
+      ptt: true, // push-to-talk = voice note (not audio file)
+    });
+  }
+
   async sendPresenceUpdate(jid: string, type: 'composing' | 'paused'): Promise<void> {
     if (!this.sock) return; // best-effort, don't throw
     await this.sock.presenceSubscribe(jid);

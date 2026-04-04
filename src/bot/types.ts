@@ -27,6 +27,7 @@ export type WorkerCommand =
   | { type: 'stop' }
   | { type: 'send-message'; jid: string; text: string; requestId?: string }
   | { type: 'send-image'; jid: string; imagePath: string; caption?: string; requestId?: string }
+  | { type: 'send-voice-note'; jid: string; audioBase64: string; mimetype?: string; requestId?: string }
   | { type: 'send-presence'; jid: string; presenceType: 'composing' | 'paused' }
   | { type: 'health-check' };
 

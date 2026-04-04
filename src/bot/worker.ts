@@ -210,6 +210,31 @@ parentPort.on('message', async (cmd: WorkerCommand) => {
         }
         break;
 
+      case 'send-voice-note':
+        if (!provider) {
+          if (cmd.requestId) {
+            send({ type: 'send-result', requestId: cmd.requestId, success: false, error: 'Provider not running' });
+          } else {
+            send({ type: 'error', error: 'Provider not running' });
+          }
+          return;
+        }
+        try {
+          const audioBuffer = Buffer.from(cmd.audioBase64, 'base64');
+          await provider.sendVoiceNote(cmd.jid, audioBuffer, cmd.mimetype);
+          if (cmd.requestId) {
+            send({ type: 'send-result', requestId: cmd.requestId, success: true });
+          }
+        } catch (err) {
+          const errMsg = (err as Error).message;
+          if (cmd.requestId) {
+            send({ type: 'send-result', requestId: cmd.requestId, success: false, error: errMsg });
+          } else {
+            send({ type: 'error', error: errMsg });
+          }
+        }
+        break;
+
       case 'send-presence':
         if (provider) {
           await provider.sendPresenceUpdate(cmd.jid, cmd.presenceType).catch(() => {});

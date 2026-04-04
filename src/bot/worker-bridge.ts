@@ -236,6 +236,26 @@ export class WorkerBridge {
     });
   }
 
+  async sendVoiceNote(jid: string, audioBuffer: Buffer, mimetype?: string): Promise<void> {
+    const requestId = crypto.randomUUID();
+    return new Promise<void>((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.pendingRequests.delete(requestId);
+        reject(new Error(`sendVoiceNote timed out after ${WorkerBridge.SEND_TIMEOUT_MS}ms for ${jid}`));
+      }, WorkerBridge.SEND_TIMEOUT_MS);
+
+      this.pendingRequests.set(requestId, { resolve, reject, timer });
+
+      try {
+        this.send({ type: 'send-voice-note', jid, audioBase64: audioBuffer.toString('base64'), mimetype, requestId });
+      } catch (err) {
+        clearTimeout(timer);
+        this.pendingRequests.delete(requestId);
+        reject(err);
+      }
+    });
+  }
+
   sendPresenceUpdate(jid: string, type: 'composing' | 'paused'): void {
     if (!this.worker) return; // best-effort
     try {

@@ -51,5 +51,6 @@ export interface MessagingProvider {
   getState(): ProviderState;
   sendText(contactId: string, text: string): Promise<void>;
   sendImage(contactId: string, imagePath: string, caption?: string): Promise<void>;
+  sendVoiceNote(contactId: string, audioBuffer: Buffer, mimetype?: string): Promise<void>;
   sendPresenceUpdate(jid: string, type: 'composing' | 'paused'): Promise<void>;
 }
